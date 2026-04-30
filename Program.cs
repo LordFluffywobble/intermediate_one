@@ -1,14 +1,24 @@
-﻿namespace Generic_Implementation;
+﻿using System.Security.AccessControl;
+
+namespace Generic_Implementation;
 
 class Program
 {
     static void Main(string[] args)
     {
-        Elvis elvis = new();
-        JFK jfk =new ();
-        Mummy mummy = new();
+        BattleMap<IHoTep> map = new();
+        Elvis theKing = new();
+        JFK jfk = new ();
+        Mummy bubba = new();
 
-        mummy.Move().Action(elvis);
-        mummy.Move().Action(jfk);
+        map.AddCharacter(theKing);
+        map.AddCharacter(bubba);
+        map.AddCharacter(jfk);
+
+        var currentFighter = map.Inhabitants[0];
+        // Console.WriteLine(currentFighter);
+        bubba.Move(5, 5).Action(theKing);
+        // bubba.Move().Action(jfk);
+
     }
 }

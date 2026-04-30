@@ -4,6 +4,11 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        Elvis elvis = new();
+        JFK jfk =new ();
+        Mummy mummy = new();
+
+        mummy.Move().Action(elvis);
+        mummy.Move().Action(jfk);
     }
 }
